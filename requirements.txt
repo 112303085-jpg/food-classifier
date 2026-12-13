@@ -1,8 +1,0 @@
-torch
-torchvision
-gradio>=4.0
-numpy
-pillow
-matplotlib
-scikit-learn
-pandas
