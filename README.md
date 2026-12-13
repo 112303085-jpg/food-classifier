@@ -8,9 +8,9 @@
 
 1. 點上面的 **Open in Colab**。
 2. 「執行階段 → 變更執行階段類型」選 **T4 GPU**（訓練一定要 GPU）。
-3. 「執行階段 → 全部執行」。全部跑完大約 25～30 分鐘，其中訓練約 15 分鐘。
-4. 最後一格會出現 `https://xxxx.gradio.live` 連結，用手機打開就能直接拍照（72 小時內有效）。
-5. 建議把第 8-4 格的 `SAVE_TO_DRIVE` 改成 `True`，模型和結果才不會在 Colab 斷線後消失。
+3. 「執行階段 → 全部執行」。一開始會跳出「連線至 Google 雲端硬碟」，按下去並允許：訓練完會自動把模型存到雲端硬碟的 `food-recognizer/`（不想存就把第 1 格的 `SAVE_TO_DRIVE` 改成 `False`）。
+4. 預設用全部 75,750 張訓練照片、5 個 epoch，T4 上訓練約 80 分鐘，全部跑完約 90 分鐘。想快一點就把第 4 格的 `PER_CLASS` 調小（每類 200 張、3 個 epoch 約 11 分鐘，測試集 Top-1 84.5%）。
+5. 最後一格會出現 `https://xxxx.gradio.live` 連結，用手機打開就能直接拍照（72 小時內有效）。第一名信心低於 30% 時，介面會提醒「不太確定」。
 
 ## 訓練好之後：直接開啟工具（不用重新訓練）
 
@@ -19,7 +19,7 @@
 **任何人**打開 `food_app.ipynb`，按「執行階段 → 全部執行」，就會自動下載已經訓練好的模型（從公開分享的 Google Drive 資料夾），約 2 分鐘後產生自己的 `gradio.live` 連結。不用重新訓練、不用登入 Drive、**不需要 GPU**。
 
 自己重新訓練過模型的話：
-1. 訓練時把第 8-4 格的 `SAVE_TO_DRIVE` 設成 `True`，模型會存到雲端硬碟的 `food-recognizer/`。
+1. 訓練時第 1 格的 `SAVE_TO_DRIVE` 保持 `True`，模型會存到雲端硬碟的 `food-recognizer/`（成績會附加到同一個 `results.csv`）。
 2. 在 Drive 把 `food-recognizer` 資料夾的一般存取權改成「知道連結的任何人」（檢視者），複製連結。
 3. 把連結貼到 `food_app.ipynb` 第 1 格的 `MODEL_FOLDER_URL`。
 
@@ -30,8 +30,8 @@
 | 1–3 | 安裝套件、從 Hugging Face 載入 Food-101、101 類中文菜名對照表 |
 | 4 | 切出訓練集（每類 `PER_CLASS` 張）、驗證集、測試集（訓練時完全不碰） |
 | 5 | 模型架構 ViT-Base；起點可選遷移學習或從零開始（`FROM_SCRATCH`） |
-| 6 | 資料前處理與資料增強（隨機裁切、翻轉、色彩變化） |
-| 7 | 用 Hugging Face `Trainer` 訓練（混合精度、warmup、cosine 學習率） |
+| 6 | 資料前處理與資料增強（隨機裁切、翻轉、TrivialAugment） |
+| 7 | 用 Hugging Face `Trainer` 訓練（混合精度、warmup、cosine 學習率、標籤平滑） |
 | 8 | 學習曲線、測試集 Top-1／Top-5、推論速度、最難認的類別、最常搞混的組合、猜錯的照片 |
 | 9 | Gradio 介面（上傳、相機、貼上都可以） |
 
