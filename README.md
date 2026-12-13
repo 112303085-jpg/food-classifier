@@ -16,8 +16,12 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/112303085-jpg/food-classifier/blob/main/food_app.ipynb)
 
-`food_app.ipynb` 會從 Google Drive 載入訓練好的模型（`food-recognizer/my_food_model`），直接開 Gradio 介面，1～2 分鐘就好，**不需要 GPU**。
-前提是訓練時有把第 8-4 格的 `SAVE_TO_DRIVE` 設成 `True`。
+**任何人**打開 `food_app.ipynb`，按「執行階段 → 全部執行」，就會自動下載已經訓練好的模型（從公開分享的 Google Drive 資料夾），約 2 分鐘後產生自己的 `gradio.live` 連結。不用重新訓練、不用登入 Drive、**不需要 GPU**。
+
+自己重新訓練過模型的話：
+1. 訓練時把第 8-4 格的 `SAVE_TO_DRIVE` 設成 `True`，模型會存到雲端硬碟的 `food-recognizer/`。
+2. 在 Drive 把 `food-recognizer` 資料夾的一般存取權改成「知道連結的任何人」（檢視者），複製連結。
+3. 把連結貼到 `food_app.ipynb` 第 1 格的 `MODEL_FOLDER_URL`。
 
 ## Notebook 內容
 
