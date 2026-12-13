@@ -12,6 +12,13 @@
 4. 最後一格會出現 `https://xxxx.gradio.live` 連結，用手機打開就能直接拍照（72 小時內有效）。
 5. 建議把第 8-4 格的 `SAVE_TO_DRIVE` 改成 `True`，模型和結果才不會在 Colab 斷線後消失。
 
+## 訓練好之後：直接開啟工具（不用重新訓練）
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/112303085-jpg/food-classifier/blob/main/food_app.ipynb)
+
+`food_app.ipynb` 會從 Google Drive 載入訓練好的模型（`food-recognizer/my_food_model`），直接開 Gradio 介面，1～2 分鐘就好，**不需要 GPU**。
+前提是訓練時有把第 8-4 格的 `SAVE_TO_DRIVE` 設成 `True`。
+
 ## Notebook 內容
 
 | 段落 | 做什麼 |
@@ -37,7 +44,7 @@
 - 訓練資料量（`PER_CLASS` = 50 / 200 / 750）
 - 訓練長度（`EPOCHS` = 1 / 3 / 5）
 
-產出的檔案：`results.csv`、`learning_curve.png`、`mistakes.png`、`my_food_model/`。
+產出的檔案：`results.csv`、`learning_curve.png`、`mistakes.png`、`my_food_model/`、`examples/`（`SAVE_TO_DRIVE = True` 時會存到雲端硬碟的 `food-recognizer/`）。
 
 ## 已知限制
 
